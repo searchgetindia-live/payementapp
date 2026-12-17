@@ -352,6 +352,9 @@ try {
     return;
 }
 
+
+
+
 if (empty($_SESSION['_installer_setup_token'])) {
     if ($token = $installer->getSetupToken()) {
         $_SESSION['_installer_setup_token'] = $token;
