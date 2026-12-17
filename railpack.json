@@ -3,7 +3,7 @@
   "steps": {
     "extensions": {
       "commands": [
-        "install-php-extensions ctype curl dom fileinfo filter hash mbstring openssl pcre pdo session tokenizer xml pdo_mysql bcmath"
+        "install-php-extensions bcmath ctype curl dom fileinfo filter gd hash intl mbstring openssl pcre pdo pdo_mysql session tokenizer xml zip"
       ]
     }
   }
