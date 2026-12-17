@@ -1,10 +1,12 @@
 # PHP 8.2 FPM base image
 FROM php:8.2-fpm
 
-# Install system dependencies
+# Install system dependencies & dev libraries for PHP extensions
 RUN apt-get update && apt-get install -y \
     git \
     curl \
+    libcurl4-openssl-dev \
+    libicu-dev \
     libpng-dev \
     libonig-dev \
     libxml2-dev \
@@ -14,10 +16,18 @@ RUN apt-get update && apt-get install -y \
     nginx \
     supervisor \
     nodejs \
-    npm
+    npm \
+    && rm -rf /var/lib/apt/lists/*
 
 # Install required PHP extensions
-RUN docker-php-ext-install bcmath ctype curl dom fileinfo filter gd hash intl mbstring openssl pcre pdo pdo_mysql session tokenizer xml \
+RUN docker-php-ext-install \
+    bcmath \
+    curl \
+    gd \
+    intl \
+    mbstring \
+    pdo \
+    pdo_mysql \
     zip
 
 # Install Composer
@@ -35,14 +45,14 @@ RUN composer install --optimize-autoloader --no-dev --no-interaction
 # Install NPM dependencies and build assets
 RUN npm install && npm run build
 
-# Configure Nginx & PHP
+# Configure Nginx & Supervisor
 COPY ./docker/nginx.conf /etc/nginx/sites-available/default
 COPY ./docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
 # Expose port 80
 EXPOSE 80
 
-# Set up storage directory permissions
+# Set up storage and cache directory permissions
 RUN chown -R www-data:www-data \
     /var/www/html/storage \
     /var/www/html/bootstrap/cache \
