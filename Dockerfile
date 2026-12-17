@@ -39,8 +39,8 @@ WORKDIR /var/www/html
 # Copy existing application directory
 COPY . .
 
-# Install Composer packages (no dev)
-RUN composer install --optimize-autoloader --no-dev --no-interaction
+# Install Composer packages (no dev, skip artisan scripts during build)
+RUN COMPOSER_MEMORY_LIMIT=-1 composer install --optimize-autoloader --no-dev --no-interaction --no-scripts
 
 # Install NPM dependencies and build assets
 RUN npm install && npm run build
